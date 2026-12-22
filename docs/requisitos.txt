@@ -1,0 +1,23 @@
+							--- Projeto agenda de contatos ---
+
+Requisitos:
+nome: em texto e com nomes diferentes para diferenciar cada contato;
+telefone: máximo de dois números para cada contato e obrigatório ter no mínimo um telefone para cada contato, escritos em formato de texto validando apenas números, o DDD + 9 + o restante do número;
+e-mail: opcional e com limite de até 50 caracteres.
+
+Funcionalidades:
+1° permitir cadastrar um novo contato;
+2° percorrer a lista dos contatos;
+3° fazer uma busca com o nome e apresentar se ele está cadastrado ou não;
+4° listar os dados de cada contato (número e e-mail);
+4° permitir editar algum dado do contato, alterando um dado ou mais de um, não sendo obrigatório alterar todos de uma vez (nome, número e e-mail);
+5° deletar algum contato;
+
+Questões:
+Considerar nome escrito com inicial maiúscula e minúsculo o mesmo contato. ex: Ana e ana;
+No e-mail considerar o @ como um dos 50 caracteres, restando assim 49;
+Obrigatório ter nome e número pra contato, sem isso é impossível realizar cadastro;
+Se realizar uma busca na lista e não encontrar o contato, exibir mensagem dizendo que o contato não foi encontrado;
+
+
+

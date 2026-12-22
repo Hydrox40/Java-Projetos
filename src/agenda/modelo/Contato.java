@@ -22,12 +22,12 @@ public class Contato {
     }
 
     public Contato(String nome, List<String> telefone) {
-        this.nome = nome;
+        this.nome = nome.trim();
         this.telefone = telefone;
     }
 
     public Contato(String nome, List<String> telefone, String email) {
-        this.nome = nome;
+        this.nome = nome.trim();
         this.telefone = telefone;
         this.email = email;
     }
@@ -37,7 +37,7 @@ public class Contato {
     }
 
     public void setNome(String nome) {
-        this.nome = nome;
+        this.nome = nome.trim();
     }
 
     public List<String> getTelefone() {
