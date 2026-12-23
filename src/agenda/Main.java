@@ -30,6 +30,7 @@ public class Main {
             System.out.println("3. Buscar");
             System.out.println("0. Sair");
             opcao = scanner.nextInt();
+            scanner.nextLine();
 
             switch (opcao) {
                 case 1:
@@ -40,7 +41,16 @@ public class Main {
                     agenda.listarTodos();
                     break;
                 case 3:
-                    System.out.println("Buscar contato por nome:");
+                    System.out.println("Buscar contato por nome: ");
+                    String nome = scanner.nextLine().trim();
+
+                    Optional<Contato> achar = agenda.buscarPorNome(nome);
+
+                    if (achar.isPresent()) {
+                        System.out.println(achar.get());
+                    } else {
+                        System.out.println("Contato não encontrado.");
+                    }
 
                     break;
                 case 0:
