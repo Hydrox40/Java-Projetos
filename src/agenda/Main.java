@@ -3,6 +3,7 @@ package agenda;
 import agenda.modelo.Contato;
 import agenda.servico.Agenda;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -10,18 +11,10 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
         int opcao = 0;
 
-        Contato c1 = new Contato("Ana", List.of("21934567901", "71983778887"), "testedeemail@gmail.com");
-        Contato c2 = new Contato("Renato", List.of("71981825891"));
-        Contato c3 = new Contato("Thomas", List.of("83940253895"));
-        Contato c4 = new Contato(" Beatriz ", List.of("82963210049"));
         Agenda agenda = new Agenda();
-
-        agenda.adicionar(c1);
-        agenda.adicionar(c2);
-        agenda.adicionar(c3);
-        agenda.adicionar(c4);
 
         do {
             System.out.println(" -------- AGENDA --------");
@@ -34,7 +27,28 @@ public class Main {
 
             switch (opcao) {
                 case 1:
-                    System.out.println("Cadastre o contato");
+                    System.out.println("------------ Cadastre o contato abaixo ------------");
+                    System.out.println("Nome: ");
+                    String name = scanner.nextLine();
+                    System.out.println("1° número de telefone: ");
+                    String telefone = scanner.nextLine();
+                    System.out.println("2° número de telefone (opcional): ");
+                    String telefone2 = scanner.nextLine();
+                    System.out.println("E-mail (opcional): ");
+                    String email = scanner.nextLine();
+
+                    List<String> numeroTelefone = new ArrayList<>();
+                    numeroTelefone.add(telefone);
+
+                    if (!telefone2.isBlank()) {
+                        numeroTelefone.add(telefone2);
+                    }
+
+                    if (email.isBlank()) {
+                        email = null;
+                    }
+                    Contato contato = new Contato(name, numeroTelefone, email);
+                    agenda.adicionar(contato);
                     break;
                 case 2:
                     System.out.println("Todos os contatos a seguir:");
