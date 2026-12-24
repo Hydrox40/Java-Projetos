@@ -28,27 +28,31 @@ public class Main {
             switch (opcao) {
                 case 1:
                     System.out.println("------------ Cadastre o contato abaixo ------------");
-                    System.out.println("Nome: ");
-                    String name = scanner.nextLine();
-                    System.out.println("1° número de telefone: ");
-                    String telefone = scanner.nextLine();
-                    System.out.println("2° número de telefone (opcional): ");
-                    String telefone2 = scanner.nextLine();
-                    System.out.println("E-mail (opcional): ");
-                    String email = scanner.nextLine();
+                    try {
+                        System.out.println("Nome: ");
+                        String name = scanner.nextLine();
+                        System.out.println("1° número de telefone: ");
+                        String telefone = scanner.nextLine();
+                        System.out.println("2° número de telefone (opcional): ");
+                        String telefone2 = scanner.nextLine();
+                        System.out.println("E-mail (opcional): ");
+                        String email = scanner.nextLine();
+                        List<String> numeroTelefone = new ArrayList<>();
+                        numeroTelefone.add(telefone);
 
-                    List<String> numeroTelefone = new ArrayList<>();
-                    numeroTelefone.add(telefone);
+                        if (!telefone2.isBlank()) {
+                            numeroTelefone.add(telefone2);
+                        }
 
-                    if (!telefone2.isBlank()) {
-                        numeroTelefone.add(telefone2);
+                        if (email.isBlank()) {
+                            email = null;
+                        }
+                        Contato contato = new Contato(name, numeroTelefone, email);
+                        agenda.adicionar(contato);
+
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
                     }
-
-                    if (email.isBlank()) {
-                        email = null;
-                    }
-                    Contato contato = new Contato(name, numeroTelefone, email);
-                    agenda.adicionar(contato);
                     break;
                 case 2:
                     System.out.println("Todos os contatos a seguir:");

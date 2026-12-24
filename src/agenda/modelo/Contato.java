@@ -21,23 +21,30 @@ public class Contato {
                 + " | E-mail: " + emailTexto;
     }
 
+    private String validarNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome não declarado.");
+        }
+        return nome.trim();
+    }
+
     public Contato(String nome, List<String> telefone) {
-        this.nome = nome.trim();
-        this.telefone = telefone;
+        this(nome, telefone, null);
     }
 
     public Contato(String nome, List<String> telefone, String email) {
-        this.nome = nome.trim();
+        this.nome = validarNome(nome);
         this.telefone = telefone;
         this.email = email;
     }
+
 
     public String getNome() {
         return nome;
     }
 
     public void setNome(String nome) {
-        this.nome = nome.trim();
+        this.nome = validarNome(nome);
     }
 
     public List<String> getTelefone() {
