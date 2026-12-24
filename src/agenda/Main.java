@@ -3,10 +3,7 @@ package agenda;
 import agenda.modelo.Contato;
 import agenda.servico.Agenda;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -17,6 +14,7 @@ public class Main {
         Agenda agenda = new Agenda();
 
         do {
+            try {
             System.out.println(" -------- AGENDA --------");
             System.out.println("1. Cadastrar");
             System.out.println("2. Listar");
@@ -24,6 +22,11 @@ public class Main {
             System.out.println("0. Sair");
             opcao = scanner.nextInt();
             scanner.nextLine();
+
+            }catch (InputMismatchException e){
+                scanner.nextLine();
+                opcao = 5;
+            }
 
             switch (opcao) {
                 case 1:
@@ -75,7 +78,7 @@ public class Main {
                     System.out.println("Saindo do programa...");
                     break;
                 default:
-                    System.out.println("Número inválido!");
+                    System.out.println("Opção inválida!");
                     break;
             }
 
