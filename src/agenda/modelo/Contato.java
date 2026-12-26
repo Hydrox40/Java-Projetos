@@ -31,12 +31,19 @@ public class Contato {
     private static void validarNumero(String numero) {
         boolean resposta = numero.matches("\\d{2}9\\d{8}");
 
-        if (resposta == false){
+        if (resposta == false) {
             throw new IllegalArgumentException("Telefone inválido! A sequência é: DDD+9+número.");
         }
-
     }
 
+    private String validarEmail(String email) {
+
+        if (email != null && email.length() >= 50) {
+            throw new IllegalArgumentException("E-mail só pode conter até no máximo 50 caracteres.");
+
+        }
+        return email;
+    }
 
     public Contato(String nome, List<String> telefone) {
         this(nome, telefone, null);
@@ -44,11 +51,11 @@ public class Contato {
 
     public Contato(String nome, List<String> telefone, String email) {
         this.nome = validarNome(nome);
-        for (String numero : telefone){
-        validarNumero(numero);
+        for (String numero : telefone) {
+            validarNumero(numero);
         }
         this.telefone = telefone;
-        this.email = email;
+        this.email = validarEmail(email);
     }
 
 
