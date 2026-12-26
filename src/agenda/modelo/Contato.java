@@ -28,12 +28,25 @@ public class Contato {
         return nome.trim();
     }
 
+    private static void validarNumero(String numero) {
+        boolean resposta = numero.matches("\\d{2}9\\d{8}");
+
+        if (resposta == false){
+            throw new IllegalArgumentException("Telefone inválido! A sequência é: DDD+9+número.");
+        }
+
+    }
+
+
     public Contato(String nome, List<String> telefone) {
         this(nome, telefone, null);
     }
 
     public Contato(String nome, List<String> telefone, String email) {
         this.nome = validarNome(nome);
+        for (String numero : telefone){
+        validarNumero(numero);
+        }
         this.telefone = telefone;
         this.email = email;
     }
