@@ -36,9 +36,18 @@ public class Contato {
         }
     }
 
+    private static void validarTelefones(List<String> telefones) {
+        if ((telefones == null || telefones.isEmpty()) || telefones.size() > 2) {
+            throw new IllegalArgumentException("Informe 1 ou 2 números de telefone para contato.");
+        }
+        for (String telefone : telefones) {
+            validarNumero(telefone);
+        }
+    }
+
     private String validarEmail(String email) {
 
-        if (email != null && email.length() >= 50) {
+        if (email != null && email.length() > 50) {
             throw new IllegalArgumentException("E-mail só pode conter até no máximo 50 caracteres.");
 
         }
@@ -51,9 +60,8 @@ public class Contato {
 
     public Contato(String nome, List<String> telefone, String email) {
         this.nome = validarNome(nome);
-        for (String numero : telefone) {
-            validarNumero(numero);
-        }
+        validarTelefones(telefone);
+
         this.telefone = telefone;
         this.email = validarEmail(email);
     }
@@ -72,6 +80,7 @@ public class Contato {
     }
 
     public void setTelefone(List<String> telefone) {
+        validarTelefones(telefone);
         this.telefone = telefone;
     }
 
@@ -80,6 +89,7 @@ public class Contato {
     }
 
     public void setEmail(String email) {
+        validarEmail(email);
         this.email = email;
     }
 }
