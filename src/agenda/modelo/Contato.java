@@ -29,7 +29,9 @@ public class Contato {
     }
 
     private static void validarNumero(String numero) {
+        assert numero != null : "Nenhum telefone foi passado para contato.";
         boolean resposta = numero.matches("\\d{2}9\\d{8}");
+
 
         if (resposta == false) {
             throw new IllegalArgumentException("Telefone inválido! A sequência é: DDD+9+número.");

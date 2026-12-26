@@ -13,8 +13,6 @@ public class Main {
 
         Agenda agenda = new Agenda();
 
-
-
         do {
             try {
             System.out.println(" -------- AGENDA --------");
@@ -54,7 +52,6 @@ public class Main {
                         }
                         Contato contato = new Contato(name, numeroTelefone, email);
                         agenda.adicionar(contato);
-
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
@@ -85,7 +82,6 @@ public class Main {
             }
 
         } while (opcao != 0);
-
 
         scanner.close();
     }
