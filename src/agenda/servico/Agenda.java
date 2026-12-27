@@ -10,6 +10,9 @@ public class Agenda {
     private List<Contato> contatos = new ArrayList<>();
 
     public void adicionar(Contato contato) {
+        if (buscarPorNome(contato.getNome()).isPresent()){
+            throw new IllegalArgumentException("Já existe um contato com este nome.");
+        }
         this.contatos.add(contato);
     }
 
@@ -21,7 +24,7 @@ public class Agenda {
 
     public boolean removerContato(String nome) {
         Optional<Contato> encontrar = buscarPorNome(nome);
-        if (encontrar.isPresent()){
+        if (encontrar.isPresent()) {
             contatos.remove(encontrar.get());
             return true;
         }
