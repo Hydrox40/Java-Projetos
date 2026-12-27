@@ -15,15 +15,16 @@ public class Main {
 
         do {
             try {
-            System.out.println(" -------- AGENDA --------");
-            System.out.println("1. Cadastrar");
-            System.out.println("2. Listar");
-            System.out.println("3. Buscar");
-            System.out.println("0. Sair");
-            opcao = scanner.nextInt();
-            scanner.nextLine();
+                System.out.println(" -------- AGENDA --------");
+                System.out.println("1. Cadastrar");
+                System.out.println("2. Listar");
+                System.out.println("3. Buscar");
+                System.out.println("4. Remover");
+                System.out.println("0. Sair");
+                opcao = scanner.nextInt();
+                scanner.nextLine();
 
-            }catch (InputMismatchException e){
+            } catch (InputMismatchException e) {
                 scanner.nextLine();
                 opcao = 5;
             }
@@ -71,7 +72,16 @@ public class Main {
                     } else {
                         System.out.println("Contato não encontrado.");
                     }
+                    break;
+                case 4:
+                    System.out.println("Digite o nome do contato a ser removido: ");
+                    String contato = scanner.nextLine().trim();
 
+                    if (agenda.removerContato(contato)) {
+                        System.out.println("Contato: " + contato + " removido(a).");
+                    } else {
+                        System.out.println("Este contato não existe");
+                    }
                     break;
                 case 0:
                     System.out.println("Saindo do programa...");

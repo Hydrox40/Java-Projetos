@@ -19,6 +19,15 @@ public class Agenda {
         }
     }
 
+    public boolean removerContato(String nome) {
+        Optional<Contato> encontrar = buscarPorNome(nome);
+        if (encontrar.isPresent()){
+            contatos.remove(encontrar.get());
+            return true;
+        }
+        return false;
+    }
+
     public Optional<Contato> buscarPorNome(String nome) {
         for (Contato contato : contatos) {
             if (contato.getNome().equalsIgnoreCase(nome.trim())) {
