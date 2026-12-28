@@ -90,33 +90,48 @@ public class Main {
 
                     Optional<Contato> buscar = agenda.buscarPorNome(nomeParaEditar);
 
+
                     if (buscar.isPresent()) {
+                        System.out.println("Digite o novo número de telefone: ");
+                        String novoTelefone = scanner.nextLine().trim();
+                        System.out.println("Digite o 2° número de telefone: ");
+                        String novoTelefone2 = scanner.nextLine().trim();
                         System.out.println("Digite o novo e-mail: ");
                         String novoEmail = scanner.nextLine().trim();
 
-                    if (!novoEmail.isBlank()){
+                        List<String> numeros = new ArrayList<>(buscar.get().getTelefone());
+
+                        if (!novoTelefone.isBlank()){
+                            numeros.set(0, novoTelefone);
+                        }
+
+                        if (!novoTelefone2.isBlank()) {
+                            if (numeros.size() == 2) {
+                                numeros.set(1, novoTelefone2);
+                            } else {
+                                numeros.add(novoTelefone2);
+                            }
+                        }
+
                         try {
-                            buscar.get().setEmail(novoEmail);
-                            System.out.println("Novo e-mail cadastrado com sucesso!");
-                        } catch (IllegalArgumentException e){
-                            System.out.println("E-mail inválido. Lembre-se que só pode conter até 50 caracteres.");
+                            buscar.get().setTelefone(numeros);
+                            if (!novoTelefone.isBlank() || !novoTelefone2.isBlank() ){
+                                System.out.println("Número(s) cadastrado(s)!");
+                            }
+                        } catch (IllegalArgumentException e) {
+                            System.out.println(e.getMessage());
                         }
-                    }
 
-                        /*
-                        System.out.println("Digite o novo nome do contato:");
-                        String novoNome = scanner.nextLine().trim();
-                        System.out.println("Digite o novo número de telefone: ");
-                        String novoTelefone = scanner.nextLine().trim();
-                        System.out.println("Digite o segundo número de telefone: ");
-                        String novoTelefone2 = scanner.nextLine().trim();
-
-                        List<String> numeros = new ArrayList<>();
-
-                        if (!novoTelefone2.isBlank()){
-                            numeros.add(novoTelefone2);
+                        if (!novoEmail.isBlank()) {
+                            try {
+                                buscar.get().setEmail(novoEmail);
+                                System.out.println("Novo e-mail cadastrado com sucesso!");
+                            } catch (IllegalArgumentException e) {
+                                System.out.println("E-mail inválido. Lembre-se que só pode conter até 50 caracteres.");
+                            }
                         }
-                        */
+
+
                     } else {
                         System.out.println("Contato não encontrado.");
                     }
