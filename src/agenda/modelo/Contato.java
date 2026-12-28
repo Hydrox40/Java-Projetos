@@ -32,7 +32,6 @@ public class Contato {
         assert numero != null : "Nenhum telefone foi passado para contato.";
         boolean resposta = numero.matches("\\d{2}9\\d{8}");
 
-
         if (resposta == false) {
             throw new IllegalArgumentException("Telefone inválido! A sequência é: DDD+9+número.");
         }
@@ -67,7 +66,6 @@ public class Contato {
         this.telefone = telefone;
         this.email = validarEmail(email);
     }
-
 
     public String getNome() {
         return nome;

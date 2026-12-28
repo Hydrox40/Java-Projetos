@@ -20,13 +20,14 @@ public class Main {
                 System.out.println("2. Listar");
                 System.out.println("3. Buscar");
                 System.out.println("4. Remover");
+                System.out.println("5. Editar");
                 System.out.println("0. Sair");
                 opcao = scanner.nextInt();
                 scanner.nextLine();
 
             } catch (InputMismatchException e) {
                 scanner.nextLine();
-                opcao = 5;
+                opcao = 6;
             }
 
             switch (opcao) {
@@ -81,6 +82,43 @@ public class Main {
                         System.out.println("Contato: " + contato + " removido(a).");
                     } else {
                         System.out.println("Este contato não existe");
+                    }
+                    break;
+                case 5:
+                    System.out.println("Editar contato: ");
+                    String nomeParaEditar = scanner.nextLine().trim();
+
+                    Optional<Contato> buscar = agenda.buscarPorNome(nomeParaEditar);
+
+                    if (buscar.isPresent()) {
+                        System.out.println("Digite o novo e-mail: ");
+                        String novoEmail = scanner.nextLine().trim();
+
+                    if (!novoEmail.isBlank()){
+                        try {
+                            buscar.get().setEmail(novoEmail);
+                            System.out.println("Novo e-mail cadastrado com sucesso!");
+                        } catch (IllegalArgumentException e){
+                            System.out.println("E-mail inválido. Lembre-se que só pode conter até 50 caracteres.");
+                        }
+                    }
+
+                        /*
+                        System.out.println("Digite o novo nome do contato:");
+                        String novoNome = scanner.nextLine().trim();
+                        System.out.println("Digite o novo número de telefone: ");
+                        String novoTelefone = scanner.nextLine().trim();
+                        System.out.println("Digite o segundo número de telefone: ");
+                        String novoTelefone2 = scanner.nextLine().trim();
+
+                        List<String> numeros = new ArrayList<>();
+
+                        if (!novoTelefone2.isBlank()){
+                            numeros.add(novoTelefone2);
+                        }
+                        */
+                    } else {
+                        System.out.println("Contato não encontrado.");
                     }
                     break;
                 case 0:
