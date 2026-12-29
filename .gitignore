@@ -32,3 +32,4 @@ bin/
 ### Configuracoes do IntelliJ ###
 .idea/
 *.iml
+contato.txt

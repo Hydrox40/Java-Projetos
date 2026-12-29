@@ -55,6 +55,26 @@ public class Contato {
         return email;
     }
 
+    public String escrevendoContatos() {
+        String emailcorrente;
+        String primeiroTelefone = "" + telefone.get(0);
+        String segundoTelefone;
+
+        if (telefone.size() == 2) {
+            segundoTelefone = telefone.get(1);
+        } else {
+            segundoTelefone = "";
+        }
+
+        if (email == null) {
+            emailcorrente = "";
+        } else {
+            emailcorrente = email;
+        }
+
+        return nome + ";" + primeiroTelefone + ";" + segundoTelefone + ";" + emailcorrente;
+    }
+
     public Contato(String nome, List<String> telefone) {
         this(nome, telefone, null);
     }

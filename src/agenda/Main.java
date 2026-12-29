@@ -21,13 +21,14 @@ public class Main {
                 System.out.println("3. Buscar");
                 System.out.println("4. Remover");
                 System.out.println("5. Editar");
+                System.out.println("6. Salvar");
                 System.out.println("0. Sair");
                 opcao = scanner.nextInt();
                 scanner.nextLine();
 
             } catch (InputMismatchException e) {
                 scanner.nextLine();
-                opcao = 6;
+                opcao = 9;
             }
 
             switch (opcao) {
@@ -145,7 +146,13 @@ public class Main {
                         System.out.println("Contato não encontrado.");
                     }
                     break;
+                case 6:
+                    System.out.println("Salvando todos os contatos da lista... ");
+                    agenda.salvarArquivo();
+                    break;
+
                 case 0:
+                    agenda.salvarArquivo();
                     System.out.println("Saindo do programa...");
                     break;
                 default:
