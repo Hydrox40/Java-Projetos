@@ -90,8 +90,9 @@ public class Main {
 
                     Optional<Contato> buscar = agenda.buscarPorNome(nomeParaEditar);
 
-
                     if (buscar.isPresent()) {
+                        System.out.println("Novo nome para substituir o contato: (" + buscar.get().getNome() + ")");
+                        String novoNome = scanner.nextLine().trim();
                         System.out.println("Digite o novo número de telefone: ");
                         String novoTelefone = scanner.nextLine().trim();
                         System.out.println("Digite o 2° número de telefone: ");
@@ -101,7 +102,16 @@ public class Main {
 
                         List<String> numeros = new ArrayList<>(buscar.get().getTelefone());
 
-                        if (!novoTelefone.isBlank()){
+                        if (!novoNome.isBlank()) {
+                            Optional<Contato> procurar = agenda.buscarPorNome(novoNome);
+                            if (procurar.isPresent() && procurar.get() != buscar.get()) {
+                                System.out.println("Este nome já está cadastrado em outro contato.");
+                            } else {
+                                buscar.get().setNome(novoNome);
+                            }
+                        }
+
+                        if (!novoTelefone.isBlank()) {
                             numeros.set(0, novoTelefone);
                         }
 
@@ -115,7 +125,7 @@ public class Main {
 
                         try {
                             buscar.get().setTelefone(numeros);
-                            if (!novoTelefone.isBlank() || !novoTelefone2.isBlank() ){
+                            if (!novoTelefone.isBlank() || !novoTelefone2.isBlank()) {
                                 System.out.println("Número(s) cadastrado(s)!");
                             }
                         } catch (IllegalArgumentException e) {
@@ -130,7 +140,6 @@ public class Main {
                                 System.out.println("E-mail inválido. Lembre-se que só pode conter até 50 caracteres.");
                             }
                         }
-
 
                     } else {
                         System.out.println("Contato não encontrado.");
