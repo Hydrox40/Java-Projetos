@@ -12,6 +12,7 @@ public class Main {
         int opcao = 0;
 
         Agenda agenda = new Agenda();
+        agenda.lerArquivo();
 
         do {
             try {

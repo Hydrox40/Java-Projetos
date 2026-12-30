@@ -2,9 +2,7 @@ package agenda.servico;
 
 import agenda.modelo.Contato;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -44,9 +42,11 @@ public class Agenda {
 
     }
 
+    private static final String ARQUIVO = "contato.txt";
+
     public void salvarArquivo() {
-        try (BufferedWriter escrita = new BufferedWriter(new FileWriter("contato.txt"));){
-            for (Contato contato : contatos){
+        try (BufferedWriter escrita = new BufferedWriter(new FileWriter(ARQUIVO));) {
+            for (Contato contato : contatos) {
                 escrita.write(contato.escrevendoContatos());
                 escrita.newLine();
             }
@@ -56,5 +56,50 @@ public class Agenda {
         }
     }
 
+    public void lerArquivo() {
+        try (BufferedReader ler = new BufferedReader(new FileReader(ARQUIVO))) {
+            String linha;
+            while ((linha = ler.readLine()) != null) {
+                try {
+                    String[] campo = linha.split(";", -1);
+
+                    List<String> telefones = new ArrayList<>();
+
+                    if (campo.length != 4){
+                        System.out.println(linha + ": possui conteúdo inválido.");
+                        System.out.println("");
+                        continue;
+
+                    }
+                    String nome = campo[0];
+                    String telefone = campo[1];
+                    String telefone2 = campo[2];
+                    String email = campo[3];
+
+                    telefones.add(telefone);
+
+
+                    if (!telefone2.isBlank()) {
+                        telefones.add(telefone2);
+                    }
+
+                    if (email.isBlank()) {
+                        email = null;
+                    }
+
+                    Contato contato = new Contato(nome, telefones, email);
+
+                    adicionar(contato);
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println(linha + ": " + e.getMessage());
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Ainda não há contatos salvos.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 }
