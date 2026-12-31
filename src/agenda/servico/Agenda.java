@@ -65,7 +65,7 @@ public class Agenda {
 
                     List<String> telefones = new ArrayList<>();
 
-                    if (campo.length != 4){
+                    if (campo.length != 4) {
                         System.out.println(linha + ": possui conteúdo inválido.");
                         System.out.println("");
                         continue;
