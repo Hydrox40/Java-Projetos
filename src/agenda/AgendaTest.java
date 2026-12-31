@@ -14,8 +14,6 @@ public class AgendaTest {
         } catch (IllegalArgumentException e) {
             System.out.println("Nome em branco recusado.");
         }
-
-
     }
 
     static void testeNomes() {

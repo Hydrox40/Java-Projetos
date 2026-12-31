@@ -12,7 +12,7 @@ public class Main {
         int opcao = 0;
 
         Agenda agenda = new Agenda();
-        agenda.lerArquivo();
+        agenda.lerContatos();
 
         do {
             try {
@@ -73,7 +73,7 @@ public class Main {
                     if (achar.isPresent()) {
                         System.out.println(achar.get());
                     } else {
-                        System.out.println("Contato não encontrado.");
+                        System.out.println("Contato: " + nome + " não encontrado.");
                     }
                     break;
                 case 4:
@@ -95,7 +95,7 @@ public class Main {
                     if (buscar.isPresent()) {
                         System.out.println("Novo nome para substituir o contato: (" + buscar.get().getNome() + ")");
                         String novoNome = scanner.nextLine().trim();
-                        System.out.println("Digite o novo número de telefone: ");
+                        System.out.println("Digite o 1° número de telefone: ");
                         String novoTelefone = scanner.nextLine().trim();
                         System.out.println("Digite o 2° número de telefone: ");
                         String novoTelefone2 = scanner.nextLine().trim();
@@ -149,11 +149,11 @@ public class Main {
                     break;
                 case 6:
                     System.out.println("Salvando todos os contatos da lista... ");
-                    agenda.salvarArquivo();
+                    agenda.salvarContatos();
                     break;
 
                 case 0:
-                    agenda.salvarArquivo();
+                    agenda.salvarContatos();
                     System.out.println("Saindo do programa...");
                     break;
                 default:

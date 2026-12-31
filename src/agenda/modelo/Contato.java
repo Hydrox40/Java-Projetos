@@ -22,8 +22,8 @@ public class Contato {
     }
 
     private String validarNome(String nome) {
-        if (nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("Nome não declarado.");
+        if (nome == null || nome.isBlank() || nome.contains(";")) {
+            throw new IllegalArgumentException("Nome não declarado ou declarado de forma incorreta com ';'.");
         }
         return nome.trim();
     }
@@ -48,9 +48,8 @@ public class Contato {
 
     private String validarEmail(String email) {
 
-        if (email != null && email.length() > 50) {
-            throw new IllegalArgumentException("E-mail só pode conter até no máximo 50 caracteres.");
-
+        if (email != null && (email.length() > 50 || email.contains(";"))) {
+            throw new IllegalArgumentException("E-mail só pode conter até no máximo 50 caracteres e sem ';'.");
         }
         return email;
     }

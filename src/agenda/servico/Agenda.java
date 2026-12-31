@@ -44,19 +44,18 @@ public class Agenda {
 
     private static final String ARQUIVO = "contato.txt";
 
-    public void salvarArquivo() {
+    public void salvarContatos() {
         try (BufferedWriter escrita = new BufferedWriter(new FileWriter(ARQUIVO));) {
             for (Contato contato : contatos) {
                 escrita.write(contato.escrevendoContatos());
                 escrita.newLine();
             }
-
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    public void lerArquivo() {
+    public void lerContatos() {
         try (BufferedReader ler = new BufferedReader(new FileReader(ARQUIVO))) {
             String linha;
             while ((linha = ler.readLine()) != null) {
@@ -77,7 +76,6 @@ public class Agenda {
                     String email = campo[3];
 
                     telefones.add(telefone);
-
 
                     if (!telefone2.isBlank()) {
                         telefones.add(telefone2);
